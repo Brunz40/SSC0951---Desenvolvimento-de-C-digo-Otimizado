@@ -1,16 +1,17 @@
 Flat profile:
 
 Each sample counts as 0.01 seconds.
- no time accumulated
-
   %   cumulative   self              self     total           
- time   seconds   seconds    calls  Ts/call  Ts/call  name    
-  0.00      0.00     0.00       39     0.00     0.00  trocador
-  0.00      0.00     0.00        4     0.00     0.00  printa_vetor
-  0.00      0.00     0.00        1     0.00     0.00  bubble_sort
-  0.00      0.00     0.00        1     0.00     0.00  cria_vetor_rand
-  0.00      0.00     0.00        1     0.00     0.00  duplica_vetor
-  0.00      0.00     0.00        1     0.00     0.00  selection_sort
+ time   seconds   seconds    calls   s/call   s/call  name    
+ 58.51      9.16     9.16        1     9.16    10.92  bubble_sort
+ 22.45     12.68     3.51 4984055402     0.00     0.00  trocador
+  9.14     14.11     1.43        1     1.43     1.43  selection_sort
+  5.69     15.00     0.89        1     0.89     2.65  insertion_sort
+  4.09     15.64     0.64        1     0.64     0.64  cria_vetor_rand
+  0.19     15.67     0.03                             _init
+  0.06     15.68     0.01        3     0.00     0.00  clean_cache
+  0.00     15.68     0.00        4     0.00     0.00  printa_vetor
+  0.00     15.68     0.00        2     0.00     0.00  duplica_vetor
 
  %         the percentage of the total running time of the
 time       program used by this function.
@@ -48,29 +49,50 @@ notice and this notice are preserved.
 		     Call graph (explanation follows)
 
 
-granularity: each sample hit covers 2 byte(s) no time propagated
+granularity: each sample hit covers 2 byte(s) for 0.06% of 15.68 seconds
 
 index % time    self  children    called     name
-                0.00    0.00      10/39          selection_sort [6]
-                0.00    0.00      29/39          bubble_sort [3]
-[1]      0.0    0.00    0.00      39         trocador [1]
+                                                 <spontaneous>
+[1]     99.8    0.00   15.65                 main [1]
+                9.16    1.76       1/1           bubble_sort [2]
+                0.89    1.76       1/1           insertion_sort [4]
+                1.43    0.00       1/1           selection_sort [5]
+                0.64    0.00       1/1           cria_vetor_rand [6]
+                0.01    0.00       3/3           clean_cache [8]
+                0.00    0.00       4/4           printa_vetor [9]
+                0.00    0.00       2/2           duplica_vetor [10]
 -----------------------------------------------
-                0.00    0.00       4/4           main [14]
-[2]      0.0    0.00    0.00       4         printa_vetor [2]
+                9.16    1.76       1/1           main [1]
+[2]     69.6    9.16    1.76       1         bubble_sort [2]
+                1.76    0.00 2491977701/4984055402     trocador [3]
 -----------------------------------------------
-                0.00    0.00       1/1           main [14]
-[3]      0.0    0.00    0.00       1         bubble_sort [3]
-                0.00    0.00      29/39          trocador [1]
+                0.00    0.00  100000/4984055402     selection_sort [5]
+                1.76    0.00 2491977701/4984055402     bubble_sort [2]
+                1.76    0.00 2491977701/4984055402     insertion_sort [4]
+[3]     22.4    3.51    0.00 4984055402         trocador [3]
 -----------------------------------------------
-                0.00    0.00       1/1           main [14]
-[4]      0.0    0.00    0.00       1         cria_vetor_rand [4]
+                0.89    1.76       1/1           main [1]
+[4]     16.9    0.89    1.76       1         insertion_sort [4]
+                1.76    0.00 2491977701/4984055402     trocador [3]
 -----------------------------------------------
-                0.00    0.00       1/1           main [14]
-[5]      0.0    0.00    0.00       1         duplica_vetor [5]
+                1.43    0.00       1/1           main [1]
+[5]      9.1    1.43    0.00       1         selection_sort [5]
+                0.00    0.00  100000/4984055402     trocador [3]
 -----------------------------------------------
-                0.00    0.00       1/1           main [14]
-[6]      0.0    0.00    0.00       1         selection_sort [6]
-                0.00    0.00      10/39          trocador [1]
+                0.64    0.00       1/1           main [1]
+[6]      4.1    0.64    0.00       1         cria_vetor_rand [6]
+-----------------------------------------------
+                                                 <spontaneous>
+[7]      0.2    0.03    0.00                 _init [7]
+-----------------------------------------------
+                0.01    0.00       3/3           main [1]
+[8]      0.1    0.01    0.00       3         clean_cache [8]
+-----------------------------------------------
+                0.00    0.00       4/4           main [1]
+[9]      0.0    0.00    0.00       4         printa_vetor [9]
+-----------------------------------------------
+                0.00    0.00       2/2           main [1]
+[10]     0.0    0.00    0.00       2         duplica_vetor [10]
 -----------------------------------------------
 
  This table describes the call tree of the program, and was sorted by
@@ -163,5 +185,6 @@ notice and this notice are preserved.
 
 Index by function name
 
-   [3] bubble_sort             [5] duplica_vetor           [6] selection_sort
-   [4] cria_vetor_rand         [2] printa_vetor            [1] trocador
+   [7] _init                   [6] cria_vetor_rand         [9] printa_vetor
+   [2] bubble_sort            [10] duplica_vetor           [5] selection_sort
+   [8] clean_cache             [4] insertion_sort          [3] trocador

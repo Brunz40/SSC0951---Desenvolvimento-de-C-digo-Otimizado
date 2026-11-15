@@ -43,7 +43,7 @@ int* duplica_vetor(int* vetor, unsigned int tamanho){
     return novoVetor;
 }
 
-unsigned int busca_binaria(int* vetor, unsigned int tamanho, int valor_inserido){
+unsigned int busca_binaria(int* vetor, unsigned int tamanho, int valor_inserido){//todo: implementar busca binaria no insertion sort
     unsigned int Posição_atual;
     unsigned int Posição_próxima=tamanho-1;
     unsigned int Posição_anterior=0;

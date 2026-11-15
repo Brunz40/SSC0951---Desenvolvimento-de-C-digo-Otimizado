@@ -1,5 +1,7 @@
 #include "aux.h"
+#include <limits.h>
 #include <stdlib.h>
+#include <string.h>
 int* bubble_sort(int* vetor, unsigned int tamanho){
     short desordenado=1;
     unsigned int i;
@@ -16,7 +18,23 @@ int* bubble_sort(int* vetor, unsigned int tamanho){
 }
 
 int* insertion_sort(int* vetor, unsigned int tamanho){
-
+    //sentinela na primeira posição
+  vetor = realloc(vetor, (tamanho + 1) * sizeof(int));
+  memmove(vetor+1, vetor, tamanho*sizeof(int));
+  vetor[0] = INT_MIN;
+  
+  unsigned int j;
+  int valor;
+  for (unsigned int i = 1; i <= tamanho; i++) {
+    j = i-1;
+    valor = vetor[i];
+    while (valor < vetor[j]) {//todo:implementar busca binaria e memmove
+      vetor = trocador(vetor, j, j + 1);
+      j--;
+        }
+    }
+    //tira sentinela
+    memmove(vetor, vetor+1,(tamanho) * sizeof(int));
     return vetor;
 }
 

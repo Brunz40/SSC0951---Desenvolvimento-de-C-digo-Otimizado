@@ -11,7 +11,9 @@ build: $(OBJECT_FILES)
 	gcc $(CFLAGS_PROFILE) -c $< -o $@
 
 clean:
-	rm -f $(OBJECT_FILES) build
+	rm -f $(OBJECT_FILES) build *.data *.out
 
 converter:
 	gprof build gmon.out > perfil_relatorio.txt
+
+
